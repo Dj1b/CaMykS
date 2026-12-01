@@ -3,9 +3,9 @@
  * @brief ExternalCustomerReviews input, configuration library.
  * @details Plugin / Input Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.0
+ * @version 1.0.1
  * @date Creation: Oct 2026
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -71,7 +71,7 @@ final class ExternalCustomerReviewsConfig extends PluginConfig {
             'Google' => array(
                 'Title'         => 'Google',
                 'URL'           => 'https://www.google.com/maps',
-                'PortalURL'     => 'https://console.cloud.google.com/apis/library/places-backend.googleapis.com',
+                'PortalURL'     => 'https://console.cloud.google.com/apis/library/places.googleapis.com',
                 'Fields'        => array('google_apiKey', 'google_placeId'),
             ),
             'TripAdvisor' => array(

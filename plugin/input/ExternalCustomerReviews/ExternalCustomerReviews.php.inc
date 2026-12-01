@@ -4,9 +4,9 @@
  * <br /> Display customer reviews fetched from external platforms (Google, TripAdvisor, Trustpilot, Yelp, Avis Verifies, Facebook).
  * @details Plugin / Input Engine
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.0
+ * @version 1.0.1
  * @date Creation: Oct 2026
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -39,6 +39,12 @@ final class ExternalCustomerReviews extends Input {
      * @brief Track whether input has been initialised.
      */
     private $isInitialised = false;
+
+    /**
+     * @var string $lastError
+     * @brief Last error message from source connector.
+     */
+    protected $lastError = '';
 
     /**
      * @var array $params
@@ -147,6 +153,14 @@ final class ExternalCustomerReviews extends Input {
      */
     public function get_reviewsData() {
         return $this->reviewsData;
+    }
+
+    /**
+     * Return last error message encountered during retrieval.
+     * @return string
+     */
+    public function get_lastError() {
+        return $this->lastError;
     }
 
     /**
@@ -278,6 +292,8 @@ final class ExternalCustomerReviews extends Input {
             }
         }
 
+        $this->lastError = '';
+
         /* Query source API when cache is missing or expired */
         if ($rawData === false) {
             $this->load_library('ExternalCustomerReviewsSource');
@@ -293,9 +309,12 @@ final class ExternalCustomerReviews extends Input {
                     if ($this->params['cacheTTL'] > 0) {
                         $this->write_cacheFile($cacheFile, $rawData);
                     }
-                } elseif (file_exists($cacheFile)) {
-                    /* Graceful fallback to stale cache if external API is temporarily unreachable */
-                    $rawData = $this->read_cacheFile($cacheFile);
+                } else {
+                    $this->lastError = $connector->get_lastError();
+                    if (file_exists($cacheFile)) {
+                        /* Graceful fallback to stale cache if external API is temporarily unreachable */
+                        $rawData = $this->read_cacheFile($cacheFile);
+                    }
                 }
             }
         }
