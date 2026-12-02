@@ -3,9 +3,9 @@
  * @brief ExternalCustomerReviews input, English dictionary.
  * @details Plugin / Input Dictionary
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.0
+ * @version 1.0.0.1
  * @date Creation: Oct 2026
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -40,18 +40,18 @@ $this->trads['input_externalcustomerreviews_formtitle_credentials'] = 'Review se
 $this->trads['input_externalcustomerreviews_nocredential'] = 'Not configured';
 $this->trads['input_externalcustomerreviews_getcredentials'] = 'Developer portal';
 
-$this->trads['input_externalcustomerreviews_formitem_google_apiKey'] = 'API Key: ';
-$this->trads['input_externalcustomerreviews_formitem_google_placeId'] = 'Place ID: ';
-$this->trads['input_externalcustomerreviews_formitem_tripadvisor_apiKey'] = 'API Key: ';
-$this->trads['input_externalcustomerreviews_formitem_tripadvisor_locationId'] = 'Location ID: ';
-$this->trads['input_externalcustomerreviews_formitem_trustpilot_apiKey'] = 'API Key: ';
-$this->trads['input_externalcustomerreviews_formitem_trustpilot_businessUnitId'] = 'Business Unit ID: ';
-$this->trads['input_externalcustomerreviews_formitem_yelp_apiKey'] = 'API Key (Bearer Token): ';
-$this->trads['input_externalcustomerreviews_formitem_yelp_businessId'] = 'Business ID: ';
-$this->trads['input_externalcustomerreviews_formitem_avisverifies_websiteId'] = 'Website ID: ';
-$this->trads['input_externalcustomerreviews_formitem_avisverifies_secretKey'] = 'Secret Key: ';
-$this->trads['input_externalcustomerreviews_formitem_facebook_pageId'] = 'Page ID: ';
-$this->trads['input_externalcustomerreviews_formitem_facebook_accessToken'] = 'Page Access Token: ';
+$this->trads['input_externalcustomerreviews_formitem_google_apikey'] = 'API Key: ';
+$this->trads['input_externalcustomerreviews_formitem_google_placeid'] = 'Place ID: ';
+$this->trads['input_externalcustomerreviews_formitem_tripadvisor_apikey'] = 'API Key: ';
+$this->trads['input_externalcustomerreviews_formitem_tripadvisor_locationid'] = 'Location ID: ';
+$this->trads['input_externalcustomerreviews_formitem_trustpilot_apikey'] = 'API Key: ';
+$this->trads['input_externalcustomerreviews_formitem_trustpilot_businessunitid'] = 'Business Unit ID: ';
+$this->trads['input_externalcustomerreviews_formitem_yelp_apikey'] = 'API Key (Bearer Token): ';
+$this->trads['input_externalcustomerreviews_formitem_yelp_businessid'] = 'Business ID: ';
+$this->trads['input_externalcustomerreviews_formitem_avisverifies_websiteid'] = 'Website ID: ';
+$this->trads['input_externalcustomerreviews_formitem_avisverifies_secretkey'] = 'Secret Key: ';
+$this->trads['input_externalcustomerreviews_formitem_facebook_pageid'] = 'Page ID: ';
+$this->trads['input_externalcustomerreviews_formitem_facebook_accesstoken'] = 'Page Access Token: ';
 
 /* Front-end display */
 $this->trads['input_externalcustomerreviews_based_on_reviews'] = 'Based on %s reviews';

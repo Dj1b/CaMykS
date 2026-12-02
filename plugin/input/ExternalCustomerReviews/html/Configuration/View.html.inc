@@ -3,9 +3,9 @@
  * @brief ExternalCustomerReviews Input view configuration layout.
  * @details Plugin / Input layout
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.0
+ * @version 1.0.0.1
  * @date Creation: Oct 2026
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -126,6 +126,11 @@ $sources = $this->config->get_sourceList();
                 </tr>
                 <?php $lineAlt = 1 - $lineAlt; ?>
             <?php endforeach; ?>
+            <tr>
+                <td colspan="2" class="eTableLine0">
+                    &nbsp;
+                </td>
+            </tr>
         <?php endforeach; ?>
     </table>
 </div>

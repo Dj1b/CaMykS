@@ -4,7 +4,7 @@
  * <br /> Display customer reviews fetched from external platforms (Google, TripAdvisor, Trustpilot, Yelp, Avis Verifies, Facebook).
  * @details Plugin / Input Engine
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.1
+ * @version 1.0.1.1
  * @date Creation: Oct 2026
  * @date Modification: Dec 2026
  * @copyright 2026 CaMykS Team
@@ -426,7 +426,7 @@ final class ExternalCustomerReviews extends Input {
      * @return void
      */
     public function display_configDisplay() {
-        $this->load_file('html/configuration/view.html.inc');
+        $this->load_file('html/Configuration/View.html.inc');
     }
 
     /**
@@ -447,7 +447,7 @@ final class ExternalCustomerReviews extends Input {
      * @return void
      */
     public function display_configEdition() {
-        $this->load_file('html/configuration/edit.html.inc');
+        $this->load_file('html/Configuration/Edit.html.inc');
     }
 
     /**
