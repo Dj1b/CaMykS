@@ -3,9 +3,9 @@
  * @brief Admin_ContentPage module, ContentPage library.
  * @details Plugin / Module Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.1.6
+ * @version 1.1.6.1
  * @date Creation: Jun 2005
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2005 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -394,7 +394,7 @@ final class ContentPage {
 
         /* error on fallback page, alternate fallback, redirect to home page */
         header('Location:'.$camyks->get_rootBaseURL('absolute').$camyks->get_siteHomepageLink());
-        return false;
+        die();
     }
 
     /**
@@ -1327,9 +1327,11 @@ final class ContentPage {
 
         /* init modules */
         $m = array();
-        $i = 0;
         for ($i=0; $i < $this->template->modules; $i++) {
-            $mod_name = $this->modules[$i]['name'];
+            $mod_name = isset($this->modules[$i]['name']) ? $this->modules[$i]['name'] : '';
+            $mod_theme = isset($this->modules[$i]['theme']) ? $this->modules[$i]['theme'] : '';
+            $mod_content = isset($this->modules[$i]['content']) ? $this->modules[$i]['content'] : '';
+
             /* module & content */
             if ($mod_name == '') {
                 /* no active module */
@@ -1343,15 +1345,15 @@ final class ContentPage {
                 $m[$i] = new Module('Empty', 'camyks');
             }
             /* theme */
-            if ($this->modules[$i]['theme'] != '') {
-                $m[$i]->set_theme($this->modules[$i]['theme']);
+            if ($mod_theme != '') {
+                $m[$i]->set_theme($mod_theme);
             } else {
                 $m[$i]->set_theme($this->theme->name);
             }
 
             /* init module object */
             if ($camyks->benchMode !== false) $camyks->benchMode->start('Initialise module '.$i);
-            $m[$i]->init_site($this->modules[$i]['content'], $this->params, $i);
+            $m[$i]->init_site($mod_content, $this->params, $i);
         }
         $this->modules = $m;
     }
