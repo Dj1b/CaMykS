@@ -3,9 +3,9 @@
  * @brief Configuration item for PluginConfig library.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.2
+ * @version 1.0.2.1
  * @date Creation: Oct 2007
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2007 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -113,19 +113,19 @@ final class PluginConfigItem {
         case 'date':
             $name = $this->_name;
             if (isset ($_REQUEST[$name])) {
-                return $_REQUEST[$name] == -1 ? $this->_default : $_REQUEST[$name];
+                return $_REQUEST[$name] == -1 ? $this->_default : (int)$_REQUEST[$name];
             } else if (!isset ($_REQUEST[$name.'_year'])) {
                 return $this->_default;
-            } else if ($_REQUEST[$name.'_year'] == 0) {
+            } else if ((int)$_REQUEST[$name.'_year'] == 0) {
                 return 0;
             } else {
-                return  mktime(
-                    isset($_REQUEST[$name.'_hours']) ? $_REQUEST[$name.'_hours'] : 1,
-                    isset($_REQUEST[$name.'_minutes']) ? $_REQUEST[$name.'_minutes'] : 0,
-                    isset($_REQUEST[$name.'_seconds']) ? $_REQUEST[$name.'_seconds'] : 0,
-                    isset($_REQUEST[$name.'_month']) ? $_REQUEST[$name.'_month'] : 1,
-                    isset($_REQUEST[$name.'_day']) ? $_REQUEST[$name.'_day'] : 1,
-                    isset($_REQUEST[$name.'_year']) ? $_REQUEST[$name.'_year'] : date('Y')
+                return mktime(
+                    isset($_REQUEST[$name.'_hours']) ? (int)$_REQUEST[$name.'_hours'] : 1,
+                    isset($_REQUEST[$name.'_minutes']) ? (int)$_REQUEST[$name.'_minutes'] : 0,
+                    isset($_REQUEST[$name.'_seconds']) ? (int)$_REQUEST[$name.'_seconds'] : 0,
+                    (isset($_REQUEST[$name.'_month']) and (int)$_REQUEST[$name.'_month'] > 0) ? (int)$_REQUEST[$name.'_month'] : 1,
+                    (isset($_REQUEST[$name.'_day']) and (int)$_REQUEST[$name.'_day'] > 0) ? (int)$_REQUEST[$name.'_day'] : 1,
+                    (int)$_REQUEST[$name.'_year']
                 );
             }
         case 'string':

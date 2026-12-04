@@ -4,9 +4,9 @@
  * <br /> Display customisable admin list of objects.
  * @details Plugin / Input Engine
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0.1.6
+ * @version 1.0.1.7
  * @date Creation: Sep 2008
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2008 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -210,12 +210,13 @@ final class AdminItemListViewer extends Input {
             case 'date':
                 $name = $this->params['name'].'_form'.$name;
                 if (!isset($_REQUEST[$name.'_month']) and !isset($_REQUEST[$name.'_day']) and !isset($_REQUEST[$name.'_year'])) return false;
+                if (isset($_REQUEST[$name.'_year']) and (int)$_REQUEST[$name.'_year'] == 0) return 0;
                 return mktime(isset($_REQUEST[$name.'_hours']) ? (int)$_REQUEST[$name.'_hours'] : 1,
                     isset($_REQUEST[$name.'_minutes']) ? (int)$_REQUEST[$name.'_minutes'] : 0,
                     isset($_REQUEST[$name.'_seconds']) ? (int)$_REQUEST[$name.'_seconds'] : 0,
-                    isset($_REQUEST[$name.'_month']) ? (int)$_REQUEST[$name.'_month'] : 1,
-                    isset($_REQUEST[$name.'_day']) ? (int)$_REQUEST[$name.'_day'] : 1,
-                    isset($_REQUEST[$name.'_year']) ? (int)$_REQUEST[$name.'_year']:date('Y')
+                    (isset($_REQUEST[$name.'_month']) and (int)$_REQUEST[$name.'_month'] > 0) ? (int)$_REQUEST[$name.'_month'] : 1,
+                    (isset($_REQUEST[$name.'_day']) and (int)$_REQUEST[$name.'_day'] > 0) ? (int)$_REQUEST[$name.'_day'] : 1,
+                    isset($_REQUEST[$name.'_year']) ? (int)$_REQUEST[$name.'_year'] : (int)date('Y')
                 );
             default :
                 if (!isset($params['datatype']))
