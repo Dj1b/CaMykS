@@ -3,9 +3,9 @@
  * @brief HTML form object library.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.1.11
+ * @version 1.1.11.1
  * @date Creation: Jun 2005
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2005 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -1321,9 +1321,9 @@ class HTMLForm {
      * @param string $default
      * @return string
      */
-    public function display_textareaInput($input, $default=null) {
+    public function display_textareaInput($input, $default='') {
         /* Build param list */
-        $params = array('class'=>'vlinputs', 'cols'=>'40', 'rows'=>'4');
+        $params = array('class'=>'vlinputs', 'cols'=>'40', 'rows'=>'4', 'default'=>'');
 
         /* Check header params */
         if (is_array($input)) {
