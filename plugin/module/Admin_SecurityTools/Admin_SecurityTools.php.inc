@@ -7,9 +7,9 @@
  * <br /> - Flood (POST) Control : ?
  * @details Plugin / Module Engine
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.2.3
+ * @version 1.2.4
  * @date Creation: Oct 2007
- * @date Modification: Oct 2026
+ * @date Modification: Dec 2026
  * @copyright 2007 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -515,6 +515,20 @@ final class Admin_SecurityTools extends Module {
         $this->ipfilterrule->id = isset($_REQUEST['ruleid']) ? (int)$_REQUEST['ruleid'] : 0;
         $this->ipfilterrule->get();
         $this->ipfilterrule->get_fromItems();
+
+        /* Pre-fill fields from request parameters for new rule */
+        if ($this->ipfilterrule->id == 0) {
+            if (isset($_REQUEST['ipaddress']))
+                $this->ipfilterrule->vars['ipaddress'] = trim($_REQUEST['ipaddress']);
+            if (isset($_REQUEST['active']))
+                $this->ipfilterrule->vars['active'] = (int)$_REQUEST['active'];
+            if (isset($_REQUEST['permission']))
+                $this->ipfilterrule->vars['permission'] = (int)$_REQUEST['permission'];
+            if (isset($_REQUEST['sitemode']))
+                $this->ipfilterrule->vars['sitemode'] = (int)$_REQUEST['sitemode'];
+            if (isset($_REQUEST['comment']))
+                $this->ipfilterrule->vars['comment'] = trim($_REQUEST['comment']);
+        }
 
         /* get form */
         $this->init_admin_editIPFilterForm();
@@ -1201,6 +1215,24 @@ final class Admin_SecurityTools extends Module {
      */
     public function get_ipFilterRulePSideModeList() {
         return $this->ipfilterrule->get_siteModeList();
+    }
+
+    /**
+     * Check if IP Filter tool is enabled in configuration.
+     * @return boolean
+     */
+    public function is_ipFilterEnabled() {
+        return (bool)$this->config->vars['ipfilter'];
+    }
+
+    /**
+     * Check given IP address against active IP Filter rules.
+     * @param string $ip
+     * @param integer $section
+     * @return array
+     */
+    public function check_ipAddress($ip, $section=0) {
+        return $this->ipfilterrule->check_IPAddress($ip, $section);
     }
 
     /**
